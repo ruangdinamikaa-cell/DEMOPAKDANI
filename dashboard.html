@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMOPAKDANI</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-dash">
+                <i class="fas fa-chart-pie"></i>
+                <span>DEMO<strong>PAKDANI</strong></span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <!-- Dashboard -->
+            <div class="nav-section">
+                <div class="nav-title">DASHBOARD</div>
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+            </div>
+
+            <!-- Pencatatan -->
+            <div class="nav-section">
+                <div class="nav-title">PENCATATAN</div>
+                <a href="#journal-umum" class="nav-link" data-section="journal-umum">
+                    <i class="fas fa-book"></i>
+                    <span>Jurnal Umum</span>
+                </a>
+                <a href="#journal-kas" class="nav-link" data-section="journal-kas">
+                    <i class="fas fa-coins"></i>
+                    <span>Jurnal Kas</span>
+                </a>
+                <a href="#journal-bank" class="nav-link" data-section="journal-bank">
+                    <i class="fas fa-university"></i>
+                    <span>Jurnal Bank</span>
+                </a>
+                <a href="#journal-beli" class="nav-link" data-section="journal-beli">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Jurnal Pembelian</span>
+                </a>
+                <a href="#journal-jual" class="nav-link" data-section="journal-jual">
+                    <i class="fas fa-receipt"></i>
+                    <span>Jurnal Penjualan</span>
+                </a>
+            </div>
+
+            <!-- Pengklasifikasian -->
+            <div class="nav-section">
+                <div class="nav-title">KLASIFIKASI</div>
+                <a href="#buku-besar" class="nav-link" data-section="buku-besar">
+                    <i class="fas fa-ledger"></i>
+                    <span>Buku Besar</span>
+                </a>
+                <a href="#neraca-lajur" class="nav-link" data-section="neraca-lajur">
+                    <i class="fas fa-table"></i>
+                    <span>Neraca Lajur</span>
+                </a>
+            </div>
+
+            <!-- Laporan Keuangan -->
+            <div class="nav-section">
+                <div class="nav-title">LAPORAN</div>
+                <a href="#income-statement" class="nav-link" data-section="income-statement">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Laporan Laba Rugi</span>
+                </a>
+                <a href="#balance-sheet" class="nav-link" data-section="balance-sheet">
+                    <i class="fas fa-scale-balanced"></i>
+                    <span>Neraca</span>
+                </a>
+                <a href="#cash-flow" class="nav-link" data-section="cash-flow">
+                    <i class="fas fa-water"></i>
+                    <span>Arus Kas</span>
+                </a>
+                <a href="#equity-statement" class="nav-link" data-section="equity-statement">
+                    <i class="fas fa-percent"></i>
+                    <span>Perubahan Ekuitas</span>
+                </a>
+                <a href="#notes-financial" class="nav-link" data-section="notes-financial">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Catatan Laporan</span>
+                </a>
+            </div>
+
+            <!-- Settings -->
+            <div class="nav-section">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Kembali ke Home</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1 id="page-title">Dashboard Overview</h1>
+                <p id="page-subtitle" class="subtitle">Analisis ringkas performa keuangan Anda</p>
+            </div>
+            <div class="header-right">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <span class="user-name">Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card gradient-1">
+                        <div class="stat-icon"><i class="fas fa-arrow-trending-up"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Pendapatan</span>
+                            <h3 class="stat-value"><span class="counter" data-value="1250000">0</span></h3>
+                            <span class="stat-change positive"><i class="fas fa-arrow-up"></i> +12.5% dari bulan lalu</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card gradient-2">
+                        <div class="stat-icon"><i class="fas fa-arrow-trending-down"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Pengeluaran</span>
+                            <h3 class="stat-value"><span class="counter" data-value="875000">0</span></h3>
+                            <span class="stat-change positive"><i class="fas fa-arrow-down"></i> -8.3% dari bulan lalu</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card gradient-3">
+                        <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-label">Laba Bersih</span>
+                            <h3 class="stat-value"><span class="counter" data-value="375000">0</span></h3>
+                            <span class="stat-change positive"><i class="fas fa-arrow-up"></i> +23.8% dari bulan lalu</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card gradient-4">
+                        <div class="stat-icon"><i class="fas fa-piggy-bank"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-label">Saldo Kas</span>
+                            <h3 class="stat-value"><span class="counter" data-value="2500000">0</span></h3>
+                            <span class="stat-change positive"><i class="fas fa-arrow-up"></i> +5.2% dari bulan lalu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Tren Penjualan vs Pembelian</h3>
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="dot" style="background: #00d4ff;"></span>Penjualan</span>
+                                <span class="legend-item"><span class="dot" style="background: #ff8c00;"></span>Pembelian</span>
+                            </div>
+                        </div>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Distribusi Pengeluaran</h3>
+                        </div>
+                        <canvas id="expenseChart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+
+                <!-- Second Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Perbandingan Laba Kuartalan</h3>
+                        </div>
+                        <canvas id="profitChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Posisi Kas Harian</h3>
+                        </div>
+                        <canvas id="cashChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h3>Transaksi Terbaru</h3>
+                        <a href="#" class="view-all">Lihat Semua</a>
+                    </div>
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Deskripsi</th>
+                                <th>Tipe</th>
+                                <th>Jumlah</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>23 Mei 2026</td>
+                                <td>Penjualan Produk A</td>
+                                <td><span class="badge badge-income">Pendapatan</span></td>
+                                <td>+ Rp 500,000</td>
+                                <td><span class="status status-completed">Selesai</span></td>
+                            </tr>
+                            <tr>
+                                <td>22 Mei 2026</td>
+                                <td>Pembelian Bahan Baku</td>
+                                <td><span class="badge badge-expense">Pengeluaran</span></td>
+                                <td>- Rp 200,000</td>
+                                <td><span class="status status-completed">Selesai</span></td>
+                            </tr>
+                            <tr>
+                                <td>21 Mei 2026</td>
+                                <td>Transfer Bank ke Rekening Gajian</td>
+                                <td><span class="badge badge-transfer">Transfer</span></td>
+                                <td>- Rp 150,000</td>
+                                <td><span class="status status-completed">Selesai</span></td>
+                            </tr>
+                            <tr>
+                                <td>20 Mei 2026</td>
+                                <td>Penjualan Produk B</td>
+                                <td><span class="badge badge-income">Pendapatan</span></td>
+                                <td>+ Rp 750,000</td>
+                                <td><span class="status status-pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Journal Sections -->
+            <section id="journal-umum" class="content-section">
+                <div class="section-header-large">
+                    <h2>Jurnal Umum</h2>
+                    <p>Catat semua transaksi yang tidak masuk dalam jurnal khusus</p>
+                </div>
+                <div class="form-card">
+                    <form class="journal-form" id="journalForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tanggal</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>No. Referensi</label>
+                                <input type="text" placeholder="Cth: JU-001" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>Keterangan</label>
+                                <textarea placeholder="Deskripsi transaksi" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="entry-table">
+                                <thead>
+                                    <tr>
+                                        <th>Akun</th>
+                                        <th>Debit (Rp)</th>
+                                        <th>Kredit (Rp)</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="journalEntries">
+                                    <tr>
+                                        <td><input type="text" placeholder="Pilih akun" class="account-input"></td>
+                                        <td><input type="number" placeholder="0" class="debit-input"></td>
+                                        <td><input type="number" placeholder="0" class="credit-input"></td>
+                                        <td><button type="button" class="btn-remove"><i class="fas fa-trash"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="addEntryBtn"><i class="fas fa-plus"></i> Tambah Baris</button>
+                            <button type="submit" class="btn-primary"><i class="fas fa-check"></i> Simpan Jurnal</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Jurnal Kas -->
+            <section id="journal-kas" class="content-section">
+                <div class="section-header-large">
+                    <h2>Jurnal Kas</h2>
+                    <p>Catat penerimaan dan pengeluaran kas</p>
+                </div>
+                <div class="form-card">
+                    <form class="journal-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tanggal</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jenis</label>
+                                <select required>
+                                    <option value="">Pilih Jenis</option>
+                                    <option value="penerimaan">Penerimaan Kas</option>
+                                    <option value="pengeluaran">Pengeluaran Kas</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Akun Kontra</label>
+                                <input type="text" placeholder="Akun yang dipengaruhi" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jumlah (Rp)</label>
+                                <input type="number" placeholder="0" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>Keterangan</label>
+                                <textarea placeholder="Deskripsi transaksi kas" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-check"></i> Simpan</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Jurnal Bank -->
+            <section id="journal-bank" class="content-section">
+                <div class="section-header-large">
+                    <h2>Jurnal Bank</h2>
+                    <p>Catat transaksi yang melalui rekening bank</p>
+                </div>
+                <div class="form-card">
+                    <form class="journal-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tanggal</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Rekening Bank</label>
+                                <select required>
+                                    <option value="">Pilih Bank</option>
+                                    <option value="bca">BCA - 123 456 789</option>
+                                    <option value="mandiri">Mandiri - 987 654 321</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Jenis Transaksi</label>
+                                <select required>
+                                    <option value="">Pilih Jenis</option>
+                                    <option value="debit">Debit (Pengeluaran)</option>
+                                    <option value="credit">Kredit (Penerimaan)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Jumlah (Rp)</label>
+                                <input type="number" placeholder="0" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>Keterangan</label>
+                                <textarea placeholder="Deskripsi transaksi bank" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-check"></i> Simpan</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Jurnal Pembelian -->
+            <section id="journal-beli" class="content-section">
+                <div class="section-header-large">
+                    <h2>Jurnal Pembelian</h2>
+                    <p>Catat semua transaksi pembelian barang atau jasa</p>
+                </div>
+                <div class="form-card">
+                    <form class="journal-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tanggal</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nomor Faktur</label>
+                                <input type="text" placeholder="Cth: INV-PB-001" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Supplier</label>
+                                <input type="text" placeholder="Nama supplier" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jumlah (Rp)</label>
+                                <input type="number" placeholder="0" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>Deskripsi Pembelian</label>
+                                <textarea placeholder="Jenis dan deskripsi barang/jasa yang dibeli" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-check"></i> Simpan</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Jurnal Penjualan -->
+            <section id="journal-jual" class="content-section">
+                <div class="section-header-large">
+                    <h2>Jurnal Penjualan</h2>
+                    <p>Catat semua transaksi penjualan barang atau jasa</p>
+                </div>
+                <div class="form-card">
+                    <form class="journal-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tanggal</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nomor Faktur</label>
+                                <input type="text" placeholder="Cth: INV-JL-001" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Pelanggan</label>
+                                <input type="text" placeholder="Nama pelanggan" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jumlah (Rp)</label>
+                                <input type="number" placeholder="0" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>Deskripsi Penjualan</label>
+                                <textarea placeholder="Jenis dan deskripsi barang/jasa yang dijual" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-check"></i> Simpan</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Buku Besar -->
+            <section id="buku-besar" class="content-section">
+                <div class="section-header-large">
+                    <h2>Buku Besar</h2>
+                    <p>Lihat semua akun dan transaksinya yang sudah diposting otomatis dari jurnal</p>
+                </div>
+                <div class="filter-bar">
+                    <select id="accountFilter" class="filter-select">
+                        <option value="">Semua Akun</option>
+                        <option value="kas">1001 - Kas</option>
+                        <option value="bank">1002 - Bank</option>
+                        <option value="piutang">1010 - Piutang Usaha</option>
+                        <option value="inventory">1020 - Persediaan Barang</option>
+                        <option value="utang">2001 - Utang Usaha</option>
+                        <option value="hutang-bank">2010 - Hutang Bank</option>
+                    </select>
+                </div>
+                <div class="ledger-cards">
+                    <div class="ledger-card">
+                        <div class="ledger-header">1001 - Kas</div>
+                        <table class="ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Keterangan</th>
+                                    <th>Debit</th>
+                                    <th>Kredit</th>
+                                    <th>Saldo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>01/05/2026</td>
+                                    <td>Saldo Awal</td>
+                                    <td>5,000,000</td>
+                                    <td>-</td>
+                                    <td class="saldo">5,000,000</td>
+                                </tr>
+                                <tr>
+                                    <td>05/05/2026</td>
+                                    <td>Penjualan Produk</td>
+                                    <td>2,500,000</td>
+                                    <td>-</td>
+                                    <td class="saldo">7,500,000</td>
+                                </tr>
+                                <tr>
+                                    <td>10/05/2026</td>
+                                    <td>Pembelian Bahan</td>
+                                    <td>-</td>
+                                    <td>1,500,000</td>
+                                    <td class="saldo">6,000,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Neraca Lajur -->
+            <section id="neraca-lajur" class="content-section">
+                <div class="section-header-large">
+                    <h2>Neraca Lajur (Trial Balance)</h2>
+                    <p>Verifikasi keseimbangan debit dan kredit sebelum laporan keuangan</p>
+                </div>
+                <div class="report-card">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>No. Akun</th>
+                                <th>Nama Akun</th>
+                                <th>Debit (Rp)</th>
+                                <th>Kredit (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1001</td>
+                                <td>Kas</td>
+                                <td class="debit">6,000,000</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>1002</td>
+                                <td>Bank BCA</td>
+                                <td class="debit">15,000,000</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>1010</td>
+                                <td>Piutang Usaha</td>
+                                <td class="debit">8,500,000</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>1020</td>
+                                <td>Persediaan Barang</td>
+                                <td class="debit">12,000,000</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2001</td>
+                                <td>Utang Usaha</td>
+                                <td>-</td>
+                                <td class="kredit">5,500,000</td>
+                            </tr>
+                            <tr>
+                                <td>2010</td>
+                                <td>Hutang Bank</td>
+                                <td>-</td>
+                                <td class="kredit">8,000,000</td>
+                            </tr>
+                            <tr>
+                                <td>3001</td>
+                                <td>Modal</td>
+                                <td>-</td>
+                                <td class="kredit">20,000,000</td>
+                            </tr>
+                            <tr>
+                                <td>4001</td>
+                                <td>Pendapatan Penjualan</td>
+                                <td>-</td>
+                                <td class="kredit">25,000,000</td>
+                            </tr>
+                            <tr>
+                                <td>5001</td>
+                                <td>Beban Gaji</td>
+                                <td class="debit">5,000,000</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>5002</td>
+                                <td>Beban Operasional</td>
+                                <td class="debit">3,000,000</td>
+                                <td>-</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="2"><strong>JUMLAH</strong></td>
+                                <td class="debit"><strong>49,500,000</strong></td>
+                                <td class="kredit"><strong>58,500,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Income Statement -->
+            <section id="income-statement" class="content-section">
+                <div class="section-header-large">
+                    <h2>Laporan Laba Rugi</h2>
+                    <p>Periode: 1 Mei 2026 - 31 Mei 2026</p>
+                </div>
+                <div class="report-card">
+                    <div class="report-body">
+                        <h3 class="report-title">PT. DEMO PAK DANI</h3>
+                        <p class="report-subtitle">Laporan Laba Rugi</p>
+                        <p class="report-period">Untuk Periode yang Berakhir pada 31 Mei 2026</p>
+
+                        <table class="financial-report-table">
+                            <tbody>
+                                <tr>
+                                    <td colspan="2"><strong>PENDAPATAN USAHA</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Penjualan Barang</td>
+                                    <td class="amount">Rp 35,000,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Penjualan Jasa</td>
+                                    <td class="amount">Rp 5,000,000</td>
+                                </tr>
+                                <tr class="subtotal">
+                                    <td><strong>Total Pendapatan</strong></td>
+                                    <td class="amount"><strong>Rp 40,000,000</strong></td>
+                                </tr>
+
+                                <tr style="height: 10px;"><td colspan="2"></td></tr>
+
+                                <tr>
+                                    <td colspan="2"><strong>BEBAN OPERASIONAL</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Beban Gaji Karyawan</td>
+                                    <td class="amount">Rp (5,000,000)</td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Beban Sewa Kantor</td>
+                                    <td class="amount">Rp (2,000,000)</td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Beban Listrik & Air</td>
+                                    <td class="amount">Rp (500,000)</td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Beban Penyusutan</td>
+                                    <td class="amount">Rp (1,000,000)</td>
+                                </tr>
+                                <tr class="subtotal">
+                                    <td><strong>Total Beban Operasional</strong></td>
+                                    <td class="amount"><strong>Rp (8,500,000)</strong></td>
+                                </tr>
+
+                                <tr style="height: 10px;"><td colspan="2"></td></tr>
+
+                                <tr class="final-total">
+                                    <td><strong>LABA BERSIH</strong></td>
+                                    <td class="amount"><strong>Rp 31,500,000</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Balance Sheet -->
+            <section id="balance-sheet" class="content-section">
+                <div class="section-header-large">
+                    <h2>Neraca (Balance Sheet)</h2>
+                    <p>Per 31 Mei 2026</p>
+                </div>
+                <div class="report-card">
+                    <div class="report-body">
+                        <h3 class="report-title">PT. DEMO PAK DANI</h3>
+                        <p class="report-subtitle">Neraca</p>
+                        <p class="report-period">Per 31 Mei 2026</p>
+
+                        <div class="balance-sheet-container">
+                            <div class="balance-sheet-column">
+                                <table class="financial-report-table">
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="2"><strong>ASET</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><strong>Aset Lancar:</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Kas</td>
+                                            <td class="amount">Rp 6,000,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Bank</td>
+                                            <td class="amount">Rp 15,000,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Piutang Usaha</td>
+                                            <td class="amount">Rp 8,500,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Persediaan Barang</td>
+                                            <td class="amount">Rp 12,000,000</td>
+                                        </tr>
+                                        <tr class="subtotal">
+                                            <td><strong>Total Aset Lancar</strong></td>
+                                            <td class="amount"><strong>Rp 41,500,000</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><strong>Aset Tetap:</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Peralatan Kantor</td>
+                                            <td class="amount">Rp 15,000,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Akumulasi Penyusutan</td>
+                                            <td class="amount">Rp (3,000,000)</td>
+                                        </tr>
+                                        <tr class="subtotal">
+                                            <td><strong>Total Aset Tetap (Neto)</strong></td>
+                                            <td class="amount"><strong>Rp 12,000,000</strong></td>
+                                        </tr>
+                                        <tr class="final-total">
+                                            <td><strong>TOTAL ASET</strong></td>
+                                            <td class="amount"><strong>Rp 53,500,000</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="balance-sheet-column">
+                                <table class="financial-report-table">
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="2"><strong>LIABILITAS</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><strong>Liabilitas Lancar:</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Utang Usaha</td>
+                                            <td class="amount">Rp 5,500,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Utang Pajak</td>
+                                            <td class="amount">Rp 2,000,000</td>
+                                        </tr>
+                                        <tr class="subtotal">
+                                            <td><strong>Total Liabilitas Lancar</strong></td>
+                                            <td class="amount"><strong>Rp 7,500,000</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><strong>Liabilitas Jangka Panjang:</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Hutang Bank</td>
+                                            <td class="amount">Rp 8,000,000</td>
+                                        </tr>
+                                        <tr class="subtotal">
+                                            <td><strong>Total Liabilitas</strong></td>
+                                            <td class="amount"><strong>Rp 15,500,000</strong></td>
+                                        </tr>
+
+                                        <tr style="height: 10px;"><td colspan="2"></td></tr>
+
+                                        <tr>
+                                            <td colspan="2"><strong>EKUITAS</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Modal Awal</td>
+                                            <td class="amount">Rp 20,000,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="indent">Laba Bersih Periode Ini</td>
+                                            <td class="amount">Rp 18,000,000</td>
+                                        </tr>
+                                        <tr class="subtotal">
+                                            <td><strong>Total Ekuitas</strong></td>
+                                            <td class="amount"><strong>Rp 38,000,000</strong></td>
+                                        </tr>
+
+                                        <tr style="height: 10px;"><td colspan="2"></td></tr>
+
+                                        <tr class="final-total">
+                                            <td><strong>TOTAL LIABILITAS & EKUITAS</strong></td>
+                                            <td class="amount"><strong>Rp 53,500,000</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cash Flow Statement -->
+            <section id="cash-flow" class="content-section">
+                <div class="section-header-large">
+                    <h2>Laporan Arus Kas</h2>
+                    <p>Periode: 1 Mei 2026 - 31 Mei 2026</p>
+                </div>
+                <div class="report-card">
+                    <div class="report-body">
+                        <h3 class="report-title">PT.DEMO PAK DANI</h3>
+                        <p class="report-subtitle">Laporan Arus Kas</p>
+                        <p class="report-period">Untuk Periode yang Berakhir pada 31 Mei 2026</p>
+
+                        <table class="financial-report-table">
+                            <tbody>
+                                <tr>
+                                    <td colspan="2"><strong>ARUS KAS DARI AKTIVITAS OPERASIONAL</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Laba Bersih</td>
+                                    <td class="amount">Rp 31,500,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Penyesuaian: Penyusutan Aset</td>
+                                    <td class="amount">Rp 1,000,000</td>
+                                </tr>
+                                <tr class="subtotal">
+                                    <td><strong>Kas dari Operasional</strong></td>
+                                    <td class="amount"><strong>Rp 32,500,000</strong></td>
+                                </tr>
+
+                                <tr style="height: 10px;"><td colspan="2"></td></tr>
+
+                                <tr>
+                                    <td colspan="2"><strong>ARUS KAS DARI AKTIVITAS INVESTASI</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Pembelian Peralatan</td>
+                                    <td class="amount">Rp (5,000,000)</td>
+                                </tr>
+                                <tr class="subtotal">
+                                    <td><strong>Kas dari Investasi</strong></td>
+                                    <td class="amount"><strong>Rp (5,000,000)</strong></td>
+                                </tr>
+
+                                <tr style="height: 10px;"><td colspan="2"></td></tr>
+
+                                <tr>
+                                    <td colspan="2"><strong>ARUS KAS DARI AKTIVITAS PENDANAAN</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Pembayaran Hutang Bank</td>
+                                    <td class="amount">Rp (2,000,000)</td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Setoran Modal Pemilik</td>
+                                    <td class="amount">Rp 0</td>
+                                </tr>
+                                <tr class="subtotal">
+                                    <td><strong>Kas dari Pendanaan</strong></td>
+                                    <td class="amount"><strong>Rp (2,000,000)</strong></td>
+                                </tr>
+
+                                <tr style="height: 10px;"><td colspan="2"></td></tr>
+
+                                <tr>
+                                    <td>Kas Awal Periode</td>
+                                    <td class="amount">Rp 4,000,000</td>
+                                </tr>
+                                <tr class="final-total">
+                                    <td><strong>Kas Akhir Periode</strong></td>
+                                    <td class="amount"><strong>Rp 27,500,000</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statement of Changes in Equity -->
+            <section id="equity-statement" class="content-section">
+                <div class="section-header-large">
+                    <h2>Laporan Perubahan Ekuitas</h2>
+                    <p>Periode: 1 Mei 2026 - 31 Mei 2026</p>
+                </div>
+                <div class="report-card">
+                    <div class="report-body">
+                        <h3 class="report-title">PT. DEMO PAK DANI</h3>
+                        <p class="report-subtitle">Laporan Perubahan Ekuitas</p>
+                        <p class="report-period">Untuk Periode yang Berakhir pada 31 Mei 2026</p>
+
+                        <table class="financial-report-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: left; width: 40%;">Keterangan</th>
+                                    <th style="text-align: right;">Jumlah</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Saldo Ekuitas Awal 01 Mei 2026</td>
+                                    <td class="amount">Rp 20,000,000</td>
+                                </tr>
+                                <tr class="subtotal">
+                                    <td><strong>Perubahan Ekuitas:</strong></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Laba Bersih Periode</td>
+                                    <td class="amount">Rp 18,000,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="indent">Pengambilan Pemilik (Dividen)</td>
+                                    <td class="amount">Rp (0)</td>
+                                </tr>
+                                <tr class="subtotal">
+                                    <td><strong>Total Perubahan Ekuitas</strong></td>
+                                    <td class="amount"><strong>Rp 18,000,000</strong></td>
+                                </tr>
+                                <tr class="final-total">
+                                    <td><strong>Saldo Ekuitas Akhir 31 Mei 2026</strong></td>
+                                    <td class="amount"><strong>Rp 38,000,000</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes to Financial Statements -->
+            <section id="notes-financial" class="content-section">
+                <div class="section-header-large">
+                    <h2>Catatan atas Laporan Keuangan</h2>
+                    <p>Periode: 1 Mei 2026 - 31 Mei 2026</p>
+                </div>
+                <div class="notes-card">
+                    <div class="notes-body">
+                        <h3 class="report-title">PT. DEMO PAK DANI</h3>
+                        <p class="report-subtitle">Catatan atas Laporan Keuangan</p>
+                        <p class="report-period">Untuk Periode yang Berakhir pada 31 Mei 2026</p>
+
+                        <div class="notes-content">
+                            <div class="note-section">
+                                <h4>1. INFORMASI UMUM</h4>
+                                <p>PT. DEMO PAK DANI adalah perusahaan yang bergerak di bidang jasa akuntansi dan konsultasi keuangan. Perusahaan ini didirikan pada tahun 2024 dengan modal awal sebesar Rp 20,000,000.</p>
+                            </div>
+
+                            <div class="note-section">
+                                <h4>2. KEBIJAKAN AKUNTANSI</h4>
+                                <ul>
+                                    <li><strong>Dasar Penyusunan:</strong> Laporan keuangan disusun berdasarkan Standar Akuntansi Keuangan Indonesia (PSAK) dengan prinsip akrual.</li>
+                                    <li><strong>Penilaian Persediaan:</strong> Persediaan dinilai dengan metode FIFO (First In First Out) dengan nilai terendah antara harga pokok dan nilai pasar.</li>
+                                    <li><strong>Penyusutan Aset:</strong> Aset tetap disusutkan menggunakan metode garis lurus dengan umur manfaat 5 tahun.</li>
+                                </ul>
+                            </div>
+
+                            <div class="note-section">
+                                <h4>3. PENJELASAN POS-POS LAPORAN KEUANGAN</h4>
+                                <ul>
+                                    <li><strong>Kas dan Bank:</strong> Saldo kas Rp 6,000,000 dan saldo bank Rp 15,000,000. Seluruh dana terdapat di bank dengan tingkat bunga 3% per tahun.</li>
+                                    <li><strong>Piutang Usaha:</strong> Piutang sebesar Rp 8,500,000 berasal dari pelanggan yang masih bersaldo. Tidak ada piutang yang sudah melewati jadwal pembayaran.</li>
+                                    <li><strong>Persediaan Barang:</strong> Persediaan sebesar Rp 12,000,000 terdiri dari barang dagang yang siap dijual.</li>
+                                </ul>
+                            </div>
+
+                            <div class="note-section">
+                                <h4>4. KOMITMEN DAN KONTINGENSI</h4>
+                                <p>Perusahaan memiliki kontrak sewa kantor selama 2 tahun dengan nilai tahunan Rp 24,000,000. Tidak terdapat kasus hukum yang material atau komitmen lainnya yang signifikan.</p>
+                            </div>
+
+                            <div class="note-section">
+                                <h4>5. PERISTIWA SETELAH TANGGAL NERACA</h4>
+                                <p>Tidak ada peristiwa penting yang terjadi setelah tanggal 31 Mei 2026 sampai dengan tanggal pengesahan laporan keuangan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
